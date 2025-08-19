@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "On-Page SEO Inspector",
+  "version": "1.0.0",
+  "description": "Meta Tag Checker, Heading Structure Visualizer, Readability Analyzer, and Image Alt Checker.",
+  "action": {},
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "tabs",
+    "storage"
+  ],
+  "host_permissions": [
+    "<all_urls>",
+    "https://api.openai.com/*"
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; connect-src 'self' https://api.openai.com"
+  }
+}

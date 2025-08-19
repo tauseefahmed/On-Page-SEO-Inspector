@@ -1,0 +1,144 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>On-Page SEO Inspector</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <h1>On-Page SEO Inspector</h1>
+      <nav class="tabs">
+        <button class="tab active" data-tab="meta">Meta</button>
+        <button class="tab" data-tab="headings">Headings</button>
+        <button class="tab" data-tab="readability">Readability</button>
+        <button class="tab" data-tab="images">Images</button>
+        <button class="tab" data-tab="broken">Broken Links</button>
+        <button class="tab" data-tab="internal">Internal Suggestions</button>
+        <button class="tab" data-tab="outbound">Outbound Links</button>
+        <button class="tab" data-tab="facts">Factual Mistakes</button>
+        <button class="tab" data-tab="settings">Settings</button>
+      </nav>
+    </header>
+
+    <main>
+      <section id="meta" class="tab-pane active">
+        <h2>Meta Tag Checker</h2>
+        <div class="grid">
+          <div><strong>Title</strong><div id="meta-title" class="mono"></div></div>
+          <div><strong>Description</strong><div id="meta-description" class="mono"></div></div>
+          <div><strong>Canonical</strong><div id="meta-canonical" class="mono"></div></div>
+          <div><strong>Robots</strong><div id="meta-robots" class="mono"></div></div>
+        </div>
+        <details>
+          <summary>Open Graph (OG) tags</summary>
+          <div id="meta-og" class="kv"></div>
+        </details>
+      </section>
+
+      <section id="headings" class="tab-pane">
+        <h2>Heading Structure Visualizer</h2>
+        <div class="heading-controls">
+          <div id="heading-summary"></div>
+          <div class="actions" style="margin-left:auto; display:flex; gap:6px;">
+            <button id="expand-all" class="small" title="Expand all">Expand All</button>
+            <button id="collapse-all" class="small" title="Collapse all">Collapse All</button>
+          </div>
+        </div>
+        <div id="heading-issues" class="muted"></div>
+        <ol id="heading-tree" class="tree"></ol>
+      </section>
+
+      <section id="readability" class="tab-pane">
+        <h2>Content Readability Analyzer</h2>
+        <div class="grid">
+          <div><strong>Word Count</strong><div id="word-count"></div></div>
+          <div><strong>Flesch Reading Ease</strong><div id="flesch"></div></div>
+        </div>
+        <div class="keyword-box">
+          <label>
+            Keyword:
+            <input id="keyword-input" type="text" placeholder="e.g., seo" />
+          </label>
+          <button id="analyze-keyword">Analyze Density</button>
+          <div id="keyword-result"></div>
+        </div>
+      </section>
+
+      <section id="images" class="tab-pane">
+        <h2>Image Alt Checker</h2>
+        <div id="image-summary"></div>
+        <ul id="image-missing-alt" class="list"></ul>
+      </section>
+
+      <section id="broken" class="tab-pane">
+        <h2>Broken Link Finder</h2>
+        <div class="grid">
+          <div><strong>Total Links</strong><div id="links-total"></div></div>
+          <div><strong>Checked</strong><div id="links-checked"></div></div>
+          <div><strong>Broken</strong><div id="links-broken"></div></div>
+          <div><strong>Ignored</strong><div id="links-ignored"></div></div>
+        </div>
+        <div style="margin-top:8px; display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <button id="check-broken">Check Links</button>
+          <button id="highlight-broken">Highlight on Page</button>
+        </div>
+        <ul id="broken-list" class="list"></ul>
+      </section>
+
+      <section id="internal" class="tab-pane">
+        <h2>Internal Linking Suggestions</h2>
+        <div id="internal-summary"></div>
+        <ul id="internal-suggestions" class="list"></ul>
+      </section>
+
+      <section id="outbound" class="tab-pane">
+        <h2>Outbound Link Analyzer</h2>
+        <div class="grid">
+          <div><strong>Total External</strong><div id="ext-total"></div></div>
+          <div><strong>nofollow</strong><div id="ext-nofollow"></div></div>
+          <div><strong>sponsored</strong><div id="ext-sponsored"></div></div>
+          <div><strong>UGC</strong><div id="ext-ugc"></div></div>
+          <div><strong>dofollow</strong><div id="ext-dofollow"></div></div>
+        </div>
+        <ul id="outbound-list" class="list"></ul>
+      </section>
+
+      <section id="facts" class="tab-pane">
+        <h2>Factual Mistakes</h2>
+        <div class="facts-desc muted">Checks page content for factual errors using ChatGPT.</div>
+        <div class="status-wrap" style="margin:8px 0;">
+          <button id="facts-run">Run Check</button>
+          <span id="facts-spinner" aria-hidden="true"></span>
+          <span id="facts-status" class="muted" data-type="info"></span>
+        </div>
+        <div id="facts-result" class="mono empty"></div>
+      </section>
+
+      <section id="settings" class="tab-pane">
+        <h2>Settings</h2>
+        <div class="kv">
+          <label for="openai-key"><strong>ChatGPT API Key</strong></label>
+          <input id="openai-key" type="password" placeholder="sk-..." />
+          <div style="display:flex; gap:8px; margin-top:8px;">
+            <button id="save-key">Save Key</button>
+            <button id="clear-key" class="secondary">Clear</button>
+          </div>
+          <div id="key-status" class="muted" style="margin-top:6px;"></div>
+        </div>
+        <div class="muted" style="margin-top:10px;">
+          Your API key is stored locally using chrome.storage and used only for requests you initiate from this extension.
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <button id="refresh">Refresh Analysis</button>
+      <button id="open-tab" title="Open a resizable full-page view in a tab">Open in Tab</button>
+      <button id="open-window" title="Open a resizable popup window">Open as Window</button>
+    </footer>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
